@@ -1,0 +1,89 @@
+{{- $title := site.Title -}}
+{{- if not .IsHome -}}
+  {{- $title = printf "%s | %s" .Title site.Title -}}
+{{- end -}}
+
+{{- $desc := site.Params.description -}}
+{{- with .Description -}}
+  {{- $desc = . -}}
+{{- else -}}
+  {{- with .Summary -}}
+    {{- $desc = . | plainify | truncate 160 -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $image := (site.Params.defaultImage | default "images/wallet-banner.png") | absURL -}}
+{{- with .Params.banner -}}
+  {{- $image = . | absURL -}}
+{{- end -}}
+
+{{- $ogType := "website" -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- $ogType = "article" -}}
+{{- end -}}
+
+<meta name="description" content="{{ $desc }}" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="{{ .Permalink }}" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="{{ $ogType }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ site.Params.company | default site.Title }}" />
+<meta property="og:locale" content="{{ replace (site.Language.Locale | default "en_US") "-" "_" }}" />
+<meta property="og:image" content="{{ $image }}" />
+{{- if and .IsPage (eq .Section "posts") }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ $image }}" />
+
+<!-- Structured Data (JSON-LD) -->
+{{- if .IsHome -}}
+{{- $org := dict
+  "@type" "Organization"
+  "name" (site.Params.company | default site.Title)
+  "url" site.BaseURL
+  "email" site.Params.email
+  "logo" ("images/wallet-logo.svg" | absURL)
+  "description" $desc
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "name" site.Title
+  "url" site.BaseURL
+  "description" $desc
+-}}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@graph" (slice $org $website)
+-}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "posts") -}}
+{{- $publisher := dict
+  "@type" "Organization"
+  "name" (site.Params.company | default site.Title)
+  "url" site.BaseURL
+  "logo" (dict "@type" "ImageObject" "url" ("images/wallet-logo.svg" | absURL))
+-}}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@type" "Article"
+  "headline" .Title
+  "description" $desc
+  "image" (slice $image)
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "author" (dict "@type" "Organization" "name" (site.Params.company | default site.Title) "url" site.BaseURL)
+  "publisher" $publisher
+-}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}

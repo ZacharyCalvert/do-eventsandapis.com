@@ -1,12 +1,14 @@
 baseURL = 'https://eventsandapis.com/'
 locale = 'en-us'
 title = 'Events and APIs LLC'
+enableRobotsTXT = true
 
 [params]
   company = 'Events and APIs LLC'
   tagline = 'Manual-entry personal finance, wallet budget monitoring, and financial trending — no AI, just you and your data.'
   description = 'Events and APIs LLC develops Planned Wallet, a private manual-entry personal budgeting, account tracking, and financial trending application.'
   email = 'support@eventsandapis.com'
+  defaultImage = 'images/wallet-banner.png'
 
 [markup]
   [markup.goldmark]
