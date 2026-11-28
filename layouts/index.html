@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-content">
+      <span class="badge">Planned Wallet &middot; Manual-Entry Finance</span>
+      <h1>{{ site.Params.company }}</h1>
+      <p>{{ site.Params.tagline }}</p>
+      {{ with site.GetPage "/posts/planned-wallet-overview" }}
+        <a class="btn" href="{{ .RelPermalink }}">Read the Planned Wallet Overview &rarr;</a>
+      {{ end }}
+    </div>
+    <div class="hero-banner">
+      <img src="{{ "images/wallet-banner.png" | relURL }}" alt="Events and APIs LLC Planned Wallet Banner" />
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">What We Are Building</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Manual Ledger &amp; Wallet Tracking</h3>
+      <p>Record checking, savings, and credit card entries yourself with running bottom-up balances, cleared dates, and balance reconciliation.</p>
+    </div>
+    <div class="card">
+      <h3>No AI &mdash; Just You &amp; Your Data</h3>
+      <p>No bank-credential linking, no automated transaction scraping, and zero AI profiling. Every entry, category, and valuation stays under your control.</p>
+    </div>
+    <div class="card">
+      <h3>Perspectives &amp; Financial Trending</h3>
+      <p>Group checking, savings, credit cards, holdings, and balance snapshots into custom views to chart net worth trends, spending categories, and cash runway.</p>
+    </div>
+    <div class="card">
+      <h3>Recurring Schedules &amp; Full Export</h3>
+      <p>Track repeating bills and income with in-app due-date reminders you confirm yourself, plus full spreadsheet and archive downloads anytime.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Latest Post</h2>
+  {{ range first 1 (where site.RegularPages "Section" "posts") }}
+    <article class="post-card">
+      <div class="post-meta">{{ .Date.Format "January 2, 2006" }} &middot; {{ .ReadingTime }} min read</div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Summary }}</p>
+    </article>
+  {{ end }}
+</section>
+{{ end }}
