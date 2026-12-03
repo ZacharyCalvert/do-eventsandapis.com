@@ -1,6 +1,6 @@
 # Events and APIs LLC — Hugo Static Site
 
-Self-contained Hugo static site for **Events and APIs LLC**, parent company of **Planned Wallet**, designed to run locally with `hugo serve` and deploy cleanly to static hosting (such as DigitalOcean App Platform or Nginx).
+Self-contained Hugo static site for **Events and APIs LLC**, parent company of **[Planned Wallet](https://www.plannedwallet.com)**, designed to run locally with `hugo serve` and deploy cleanly to static hosting (such as DigitalOcean App Platform or Nginx).
 
 ## Local Development
 

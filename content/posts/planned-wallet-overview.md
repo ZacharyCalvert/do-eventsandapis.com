@@ -6,7 +6,7 @@ banner: "images/wallet-banner.png"
 summary: "How Events and APIs LLC builds Planned Wallet: a private, manual-entry personal budgeting, account tracking, and financial trending web application."
 ---
 
-**Events and APIs LLC** is an independent software company focused on straightforward, privacy-first personal software. Our primary product, **Planned Wallet**, is a private, **manual-entry** wallet budget monitoring and financial trending application built around a simple promise: **no AI, no bank login sharing, just you and your data.**
+**Events and APIs LLC** is an independent software company focused on straightforward, privacy-first personal software. Our primary product, **[Planned Wallet](https://www.plannedwallet.com)**, is a private, **manual-entry** wallet budget monitoring and financial trending application built around a simple promise: **no AI, no bank login sharing, just you and your data.**
 
 ## Why Manual Entry Matters
 
@@ -29,4 +29,4 @@ Planned Wallet is designed for everyday clarity as a focused web application:
 
 ## About Events and APIs LLC
 
-**Events and APIs LLC** builds and operates **Planned Wallet** (`plannedwallet.com`). This site serves as the parent company's public home and point of contact (`support@eventsandapis.com`).
+**Events and APIs LLC** builds and operates **[Planned Wallet](https://www.plannedwallet.com)** ([www.plannedwallet.com](https://www.plannedwallet.com)). This site serves as the parent company's public home and point of contact (`support@eventsandapis.com`).
